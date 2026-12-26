@@ -46,7 +46,7 @@
   ],
   "linux": {
     "target": ["deb", "rpm"],
-    "icon": "public/tocae.png",
+    "icon": "build/linux-icons",
     "category": "AudioVideo;Player;Audio;Video",
     "executableName": "tocae",
     // O nome do .desktop instalado precisa ser o mesmo que o app registra em
