@@ -1,11 +1,13 @@
 !macro registerTocaeMediaExtension EXT
   WriteRegNone HKCU "Software\Classes\.${EXT}\OpenWithProgids" "Tocae.MediaFile"
+  WriteRegNone HKCU "Software\Classes\.${EXT}\OpenWithList" "${APP_EXECUTABLE_FILENAME}"
   WriteRegStr HKCU "Software\Classes\Applications\${APP_EXECUTABLE_FILENAME}\SupportedTypes" ".${EXT}" ""
   WriteRegStr HKCU "Software\Tocae\Capabilities\FileAssociations" ".${EXT}" "Tocae.MediaFile"
 !macroend
 
 !macro unregisterTocaeMediaExtension EXT
   DeleteRegValue HKCU "Software\Classes\.${EXT}\OpenWithProgids" "Tocae.MediaFile"
+  DeleteRegValue HKCU "Software\Classes\.${EXT}\OpenWithList" "${APP_EXECUTABLE_FILENAME}"
   DeleteRegValue HKCU "Software\Classes\Applications\${APP_EXECUTABLE_FILENAME}\SupportedTypes" ".${EXT}"
 !macroend
 
@@ -13,6 +15,7 @@
   SetShellVarContext current
   WriteRegStr HKCU "Software\Classes\Tocae.MediaFile" "" "Tocaê media file"
   WriteRegStr HKCU "Software\Classes\Tocae.MediaFile\DefaultIcon" "" "$INSTDIR\${APP_EXECUTABLE_FILENAME},0"
+  WriteRegStr HKCU "Software\Classes\Tocae.MediaFile\shell\open" "" "Abrir com Tocaê"
   WriteRegStr HKCU "Software\Classes\Tocae.MediaFile\shell\open\command" "" "$\"$INSTDIR\${APP_EXECUTABLE_FILENAME}$\" $\"%1$\""
   WriteRegStr HKCU "Software\Classes\Applications\${APP_EXECUTABLE_FILENAME}" "FriendlyAppName" "Tocaê"
   WriteRegStr HKCU "Software\Classes\Applications\${APP_EXECUTABLE_FILENAME}\shell\open\command" "" "$\"$INSTDIR\${APP_EXECUTABLE_FILENAME}$\" $\"%1$\""

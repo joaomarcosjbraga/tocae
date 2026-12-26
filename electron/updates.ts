@@ -3,7 +3,6 @@ import electronUpdater from 'electron-updater'
 import { IPC_CHANNELS } from '@shared/ipc'
 import { translate } from '@shared/i18n'
 import { sendCommand } from './commands'
-import { getAppLocale } from './locale'
 import { getMainWindow } from './windows'
 
 const { autoUpdater } = electronUpdater
@@ -79,14 +78,13 @@ async function checkForUpdates(): Promise<void> {
 }
 
 async function promptToInstallUpdate(version: string): Promise<void> {
-  const locale = getAppLocale()
   const options = {
     type: 'info' as const,
-    title: translate(locale, 'updates.downloadedTitle'),
-    message: translate(locale, 'updates.downloadedMessage', { version }),
+    title: translate('updates.downloadedTitle'),
+    message: translate('updates.downloadedMessage', { version }),
     buttons: [
-      translate(locale, 'updates.restartNow'),
-      translate(locale, 'updates.later'),
+      translate('updates.restartNow'),
+      translate('updates.later'),
     ],
     defaultId: 1,
     cancelId: 1,

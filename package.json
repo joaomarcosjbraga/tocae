@@ -53,6 +53,32 @@
     "directories": {
       "output": "release"
     },
+    "fileAssociations": [
+      { "ext": "mp4", "name": "Vídeo MP4", "description": "Vídeo MP4", "mimeType": "video/mp4" },
+      { "ext": "m4v", "name": "Vídeo M4V", "description": "Vídeo M4V", "mimeType": "video/x-m4v" },
+      { "ext": "webm", "name": "Vídeo WebM", "description": "Vídeo WebM", "mimeType": "video/webm" },
+      { "ext": "mkv", "name": "Vídeo Matroska", "description": "Vídeo Matroska", "mimeType": "video/x-matroska" },
+      { "ext": "avi", "name": "Vídeo AVI", "description": "Vídeo AVI", "mimeType": "video/x-msvideo" },
+      { "ext": ["mov", "qt"], "name": "Vídeo QuickTime", "description": "Vídeo QuickTime", "mimeType": "video/quicktime" },
+      { "ext": "ogv", "name": "Vídeo Ogg", "description": "Vídeo Ogg", "mimeType": "video/ogg" },
+      { "ext": ["mpg", "mpeg"], "name": "Vídeo MPEG", "description": "Vídeo MPEG", "mimeType": "video/mpeg" },
+      { "ext": "mp3", "name": "Áudio MP3", "description": "Áudio MP3", "mimeType": "audio/mpeg" },
+      { "ext": "m4a", "name": "Áudio M4A", "description": "Áudio M4A", "mimeType": "audio/mp4" },
+      { "ext": "aac", "name": "Áudio AAC", "description": "Áudio AAC", "mimeType": "audio/aac" },
+      { "ext": "wav", "name": "Áudio WAV", "description": "Áudio WAV", "mimeType": "audio/wav" },
+      { "ext": "flac", "name": "Áudio FLAC", "description": "Áudio FLAC", "mimeType": "audio/flac" },
+      { "ext": ["ogg", "oga"], "name": "Áudio Ogg", "description": "Áudio Ogg", "mimeType": "audio/ogg" },
+      { "ext": "opus", "name": "Áudio Opus", "description": "Áudio Opus", "mimeType": "audio/opus" },
+      { "ext": "weba", "name": "Áudio WebM", "description": "Áudio WebM", "mimeType": "audio/webm" },
+      { "ext": ["jpg", "jpeg"], "name": "Imagem JPEG", "description": "Imagem JPEG", "mimeType": "image/jpeg" },
+      { "ext": "png", "name": "Imagem PNG", "description": "Imagem PNG", "mimeType": "image/png" },
+      { "ext": "apng", "name": "Imagem PNG animada", "description": "Imagem PNG animada", "mimeType": "image/apng" },
+      { "ext": "webp", "name": "Imagem WebP", "description": "Imagem WebP", "mimeType": "image/webp" },
+      { "ext": "gif", "name": "Imagem GIF", "description": "Imagem GIF", "mimeType": "image/gif" },
+      { "ext": "bmp", "name": "Imagem BMP", "description": "Imagem BMP", "mimeType": "image/bmp" },
+      { "ext": "avif", "name": "Imagem AVIF", "description": "Imagem AVIF", "mimeType": "image/avif" },
+      { "ext": "heic", "name": "Imagem HEIC", "description": "Imagem HEIC", "mimeType": "image/heic" }
+    ],
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
@@ -68,33 +94,6 @@
         "releaseType": "release"
       }
     ],
-    "linux": {
-      "fileAssociations": [
-        { "ext": "mp4", "mimeType": "video/mp4" },
-        { "ext": "m4v", "mimeType": "video/x-m4v" },
-        { "ext": "webm", "mimeType": "video/webm" },
-        { "ext": "mkv", "mimeType": "video/x-matroska" },
-        { "ext": "avi", "mimeType": "video/x-msvideo" },
-        { "ext": ["mov", "qt"], "mimeType": "video/quicktime" },
-        { "ext": "ogv", "mimeType": "video/ogg" },
-        { "ext": ["mpg", "mpeg"], "mimeType": "video/mpeg" },
-        { "ext": "mp3", "mimeType": "audio/mpeg" },
-        { "ext": "m4a", "mimeType": "audio/mp4" },
-        { "ext": "aac", "mimeType": "audio/aac" },
-        { "ext": "wav", "mimeType": "audio/wav" },
-        { "ext": "flac", "mimeType": "audio/flac" },
-        { "ext": ["ogg", "oga", "opus"], "mimeType": "audio/ogg" },
-        { "ext": "weba", "mimeType": "audio/webm" },
-        { "ext": ["jpg", "jpeg"], "mimeType": "image/jpeg" },
-        { "ext": "png", "mimeType": "image/png" },
-        { "ext": "apng", "mimeType": "image/apng" },
-        { "ext": "webp", "mimeType": "image/webp" },
-        { "ext": "gif", "mimeType": "image/gif" },
-        { "ext": "bmp", "mimeType": "image/bmp" },
-        { "ext": "avif", "mimeType": "image/avif" },
-        { "ext": "heic", "mimeType": "image/heic" }
-      ]
-    },
     "nsis": {
       "include": "build/installer.nsh"
     }

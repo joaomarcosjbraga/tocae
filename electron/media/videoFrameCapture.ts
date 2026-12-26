@@ -6,7 +6,6 @@ import path from 'node:path'
 import { IPC_CHANNELS } from '@shared/ipc'
 import { mediaTypeForPath } from '@shared/media'
 import { translate } from '@shared/i18n'
-import { getAppLocale } from '../locale'
 import { getMainWindow } from '../windows'
 
 const CAPTURE_TIMEOUT_MS = 60_000
@@ -97,15 +96,14 @@ async function captureAndSaveFrame(filePath: unknown, rawTimestamp: unknown): Pr
 
   const window = getMainWindow()
   if (!window) throw new Error('The main window is not available.')
-  const locale = getAppLocale()
   const frameName = `${path.parse(resolvedPath).name}-${Math.floor(rawTimestamp)
     .toString()
     .padStart(6, '0')}.jpg`
   const result = await dialog.showSaveDialog(window, {
-    title: translate(locale, 'player.captureFrameDialog'),
+    title: translate('player.captureFrameDialog'),
     defaultPath: path.join(app.getPath('pictures'), frameName),
     filters: [
-      { name: translate(locale, 'player.captureFrameFormat'), extensions: ['jpg', 'jpeg'] },
+      { name: translate('player.captureFrameFormat'), extensions: ['jpg', 'jpeg'] },
     ],
   })
   if (result.canceled || !result.filePath) return false

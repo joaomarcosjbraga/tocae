@@ -1,10 +1,8 @@
 export interface PlaybackPreferences {
-  autoNext: boolean
   repeatCurrent: boolean
 }
 
 export const DEFAULT_PLAYBACK_PREFERENCES: PlaybackPreferences = {
-  autoNext: true,
   repeatCurrent: false,
 }
 
@@ -23,10 +21,6 @@ export function readPlaybackPreferences(): PlaybackPreferences {
 
     const stored = parsed as Partial<PlaybackPreferences>
     return {
-      autoNext:
-        typeof stored.autoNext === 'boolean'
-          ? stored.autoNext
-          : DEFAULT_PLAYBACK_PREFERENCES.autoNext,
       repeatCurrent:
         typeof stored.repeatCurrent === 'boolean'
           ? stored.repeatCurrent

@@ -1,2 +1,3 @@
-export * from './locales'
+export const DEFAULT_LOCALE = 'pt-BR' as const
+
 export * from './messages'

@@ -13,7 +13,6 @@ import {
   Camera,
   FastForward,
   FolderOpen,
-  ListEnd,
   Music2,
   Loader2,
   Maximize,
@@ -23,8 +22,6 @@ import {
   Rewind,
   Repeat1,
   RotateCcw,
-  SkipBack,
-  SkipForward,
   Trash2,
   Volume1,
   Volume2,
@@ -33,23 +30,23 @@ import {
   ZoomOut,
   X,
 } from 'lucide-react'
-import { formatTime } from '../../lib/format'
+import { formatTime } from '../../utils/format'
 import type { MediaMetadata, MediaType } from '@shared/media'
 import type { MediaTrack } from '@shared/mediaTracks'
 import { useI18n } from '../../i18n'
-import { toMediaUrl } from '../../lib/media'
-import { getPlaybackPosition, savePlaybackPosition } from './playbackProgress'
-import { readMutedPreference, saveMutedPreference } from './mutePreference'
+import { useMediaViewport } from '../../hooks/useMediaViewport'
+import { readMutedPreference, saveMutedPreference } from '../../player/mutePreference'
+import { getPlaybackPosition, savePlaybackPosition } from '../../player/playbackProgress'
 import {
   addPlaybackMarker,
   getPlaybackMarkers,
   removePlaybackMarker,
   updatePlaybackMarkerLabel,
-} from './playbackMarkers'
-import type { PlaybackMarker } from './playbackMarkers'
-import { useMediaViewport } from './useMediaViewport'
-import { findMediaTrack, preferredMediaTrack } from './trackSelection'
-import { releaseStaleTrackOutput } from './trackOutput'
+} from '../../player/playbackMarkers'
+import type { PlaybackMarker } from '../../player/playbackMarkers'
+import { findMediaTrack, preferredMediaTrack } from '../../player/trackSelection'
+import { releaseStaleTrackOutput } from '../../player/trackOutput'
+import { toMediaUrl } from '../../utils/media'
 import styles from './VideoPlayer.module.css'
 
 /** Tempo parado até os controles do player se esconderem. */
@@ -73,19 +70,10 @@ type VideoPlayerProps = {
   title: string
   audioArtwork: string | null
   onMediaMetadata: (metadata: Pick<MediaMetadata, 'duration' | 'width' | 'height'>) => void
-  onPlaybackStateChange: (playing: boolean) => void
   immersive: boolean
-  pauseForYouTubeMusic: boolean
-  autoNext: boolean
-  onAutoNextChange: (enabled: boolean) => void
   loopCurrent: boolean
   onLoopCurrentChange: (enabled: boolean) => void
   message: string | null
-  hasNext: boolean
-  hasPrevious: boolean
-  onNext: () => void
-  onPrevious: () => void
-  onEnded: () => void
   onFailed: () => void
   onFilesSelected: (files: File[]) => void
   onControlsVisibilityChange: (visible: boolean) => void
@@ -98,19 +86,10 @@ function VideoPlayer({
   title,
   audioArtwork,
   onMediaMetadata,
-  onPlaybackStateChange,
   immersive,
-  pauseForYouTubeMusic,
-  autoNext,
-  onAutoNextChange,
   loopCurrent,
   onLoopCurrentChange,
   message,
-  hasNext,
-  hasPrevious,
-  onNext,
-  onPrevious,
-  onEnded,
   onFailed,
   onFilesSelected,
   onControlsVisibilityChange,
@@ -374,7 +353,6 @@ function VideoPlayer({
     setCurrentTime(0)
     setDuration(0)
     setPlaying(false)
-    onPlaybackStateChange(false)
     setBuffering(false)
     setIdle(false)
     lastSavedPositionRef.current = 0
@@ -394,11 +372,8 @@ function VideoPlayer({
         previewSeekTimerRef.current = null
       }
     }
-  }, [onPlaybackStateChange, source])
+  }, [source])
 
-  useEffect(() => {
-    if (pauseForYouTubeMusic) getMediaElement()?.pause()
-  }, [pauseForYouTubeMusic, playbackSource])
 
   useEffect(() => {
     function saveCurrentPosition() {
@@ -664,11 +639,9 @@ function VideoPlayer({
 
   function handleEnded() {
     setPlaying(false)
-    onPlaybackStateChange(false)
     if (source) savePlaybackPosition(source, 0)
     lastSavedPositionRef.current = 0
     setCurrentTime(0)
-    onEnded()
   }
 
   function handleError(event: SyntheticEvent<HTMLMediaElement>) {
@@ -680,7 +653,6 @@ function VideoPlayer({
     if (failedSourceRef.current === source) return
     failedSourceRef.current = source
     setPlaying(false)
-    onPlaybackStateChange(false)
     onFailed()
   }
 
@@ -861,14 +833,12 @@ function VideoPlayer({
 
   function handleMediaPlay() {
     setPlaying(true)
-    onPlaybackStateChange(true)
     setBuffering(false)
   }
 
   function handleMediaPause(event: SyntheticEvent<HTMLMediaElement>) {
     const media = event.currentTarget
     setPlaying(false)
-    onPlaybackStateChange(false)
     if (!media.ended) persistPlaybackPosition(media.currentTime, true)
   }
 
@@ -1169,18 +1139,6 @@ function VideoPlayer({
             >
               <button
                 type="button"
-                className={`${styles.playbackToggle} ${autoNext ? styles.playbackToggleActive : ''}`}
-                onClick={() => onAutoNextChange(!autoNext)}
-                aria-label={t('playbackSettings.autoNextTitle')}
-                aria-pressed={autoNext}
-              >
-                <ListEnd size={18} />
-                <span className={styles.playbackToggleLabel}>
-                  {t('playbackSettings.autoNextLabel')}
-                </span>
-              </button>
-              <button
-                type="button"
                 className={`${styles.playbackToggle} ${loopCurrent ? styles.playbackToggleActive : ''}`}
                 onClick={() => onLoopCurrentChange(!loopCurrent)}
                 aria-label={t('playbackSettings.repeatTitle')}
@@ -1362,24 +1320,6 @@ function VideoPlayer({
               aria-label={paused ? t('player.play') : t('player.pause')}
             >
               {paused ? <Play size={16} /> : <Pause size={16} />}
-            </button>
-            <button
-              type="button"
-              className={styles.controlButton}
-              onClick={onPrevious}
-              disabled={!hasPrevious}
-              aria-label={t('player.previous')}
-            >
-              <SkipBack size={16} />
-            </button>
-            <button
-              type="button"
-              className={styles.controlButton}
-              onClick={onNext}
-              disabled={!hasNext}
-              aria-label={t('player.next')}
-            >
-              <SkipForward size={16} />
             </button>
             <button
               type="button"

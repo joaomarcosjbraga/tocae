@@ -46,8 +46,7 @@ html[data-window-maximized='true'] [data-window-shell] {
   outline-offset: 2px;
 }
 
-/* Visualmente escondido, ainda lido por leitores de tela.
-   Compartilhado entre o player e o painel da lista. */
+/* Visualmente escondido, ainda lido por leitores de tela. */
 .sr-only {
   position: absolute;
   width: 1px;

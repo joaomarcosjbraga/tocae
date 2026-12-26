@@ -16,16 +16,12 @@
   --bg-app: #101014; /* fundo de fallback das janelas nativas */
   --bg-glow: #232330; /* origem do gradiente radial do body */
   --bg-mid: #161619; /* meio do gradiente radial do body */
-  --bg-surface: rgba(255, 255, 255, 0.035); /* painel da lista */
   --bg-glass: rgba(34, 34, 39, 0.72); /* superfícies translúcidas */
   --bg-glass-strong: rgba(22, 22, 26, 0.9); /* controles sobre o vídeo */
-  --bg-sheen: rgba(255, 255, 255, 0.025); /* brilho no topo da área do vídeo */
-  --bg-bar: rgba(20, 20, 23, 0.76); /* barra de controles */
   --bg-scrim: rgba(22, 22, 26, 0.68); /* botão central e botão flutuante */
   --bg-scrim-strong: rgba(28, 28, 32, 0.86); /* hover dos anteriores */
   --bg-fullscreen: #000; /* área do vídeo em tela cheia */
   --bg-chip: rgba(255, 255, 255, 0.05); /* tecla de atalho */
-  --bg-row-hover: rgba(255, 255, 255, 0.045);
   --bg-hover: rgba(255, 255, 255, 0.07);
   --bg-active: rgba(255, 255, 255, 0.1);
 
@@ -33,7 +29,6 @@
   --border-hairline: rgba(255, 255, 255, 0.075); /* divisórias internas */
   --border-surface: rgba(255, 255, 255, 0.11); /* contorno de painel e área do vídeo */
   --border-strong: rgba(255, 255, 255, 0.17); /* trilhos de slider e botão flutuante */
-  --border-emphasis: rgba(255, 255, 255, 0.24); /* tecla de atalho e botão central */
   /* Botões de ícone sobre a barra: a fronteira é sugerida pelo glifo, por isso
      fica abaixo de 3:1 de propósito. */
   --border-control: rgba(255, 255, 255, 0.1);
@@ -44,11 +39,10 @@
   --text-secondary: #c1c1c6; /* tempo e dados */
   --text-muted: #9e9ea4; /* apoio: contagem, índice, ações do rodapé */
   --text-subtle: #8e8e93; /* alça de arrasto e texto vago */
-  --text-toolbar: #a8a8ae; /* ícones da barra superior */
   --text-disabled: #6b6b75; /* controles inativos (3.7:1, ainda bem mais apagado que o repouso) */
   --text-danger: #e88e8e; /* hover do remover */
 
-  /* Acento: apenas estados ativos (item em reprodução, foco, inserção) */
+  /* Acento: apenas estados ativos (mídia em reprodução e foco) */
   --accent: #a777ff;
   --accent-strong: #8051d1;
   --accent-tint: rgba(167, 119, 255, 0.14);
@@ -83,14 +77,10 @@
   --duration-base: 150ms; /* opacidade do player */
   --duration-enter: 180ms; /* entradas */
   --duration-exit: 140ms; /* saídas: mais rápidas que as entradas */
-  --duration-panel: 200ms; /* abrir/fechar o painel */
   --duration-spin: 900ms;
-  --duration-pulse: 2400ms; /* ícone do item em reprodução */
-  --duration-drop: 1100ms; /* linha de inserção */
   --duration-shimmer: 1400ms;
   --shadow-material: 0 14px 36px rgba(0, 0, 0, 0.36);
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-linear: linear;
 }

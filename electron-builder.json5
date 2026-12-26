@@ -47,7 +47,7 @@
   "linux": {
     "target": ["deb", "rpm"],
     "icon": "public/tocae.png",
-    "category": "AudioVideo;Player;",
+    "category": "AudioVideo;Player;Audio;Video",
     "executableName": "tocae",
     // O nome do .desktop instalado precisa ser o mesmo que o app registra em
     // app.setDesktopName() para o ambiente associar a janela ao lançador.
@@ -55,13 +55,12 @@
     "maintainer": "João M J Braga <joaomarcos.jbraga@gmail.com>",
     "vendor": "João M J Braga",
     "synopsis": "Reprodutor multimídia minimalista",
-    "description": "Reprodutor multimídia minimalista, com suporte a vídeo, áudio e imagens, que permite criar playlists e reproduzir arquivos locais.",
+    "description": "Reprodutor multimídia minimalista, com suporte a vídeo, áudio e imagens locais.",
     "desktop": {
       "entry": {
         "Name[pt_BR]": "Tocaê",
         "Comment[pt_BR]": "Reprodutor multimídia minimalista",
-        "Comment[en]": "Minimalist media player",
-        "Keywords": "video;audio;image;player;playlist;media;vídeo;música;imagem;reprodutor;",
+        "Keywords": "video;audio;image;player;media;vídeo;música;imagem;reprodutor;",
         "StartupNotify": "true"
       }
     }

@@ -1,12 +1,5 @@
 const STORAGE_KEY = 'tocae.playback-progress.v1'
 const MAX_SAVED_POSITIONS = 100
-export const PLAYBACK_PROGRESS_CHANGED_EVENT = 'tocae:playback-progress-changed'
-
-export interface SavedPlaybackPosition {
-  source: string
-  position: number
-  duration?: number
-}
 
 interface StoredPlaybackPosition {
   position: number
@@ -61,12 +54,6 @@ export function getPlaybackPosition(source: string): number {
   return readPositions().get(source)?.position ?? 0
 }
 
-export function getSavedPlaybackPositions(): SavedPlaybackPosition[] {
-  return [...readPositions()]
-    .reverse()
-    .map(([source, position]) => ({ source, ...position }))
-}
-
 export function savePlaybackPosition(source: string, position: number, duration?: number): void {
   if (!source || !Number.isFinite(position)) return
 
@@ -93,7 +80,6 @@ export function savePlaybackPosition(source: string, position: number, duration?
     }
 
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(positions)))
-    window.dispatchEvent(new Event(PLAYBACK_PROGRESS_CHANGED_EVENT))
   } catch (error) {
     console.error('Could not save video position', error)
   }
